@@ -1,0 +1,498 @@
+.order-tracking {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* Header */
+.tracking-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.tracking-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tracking-back:hover {
+  color: var(--primary);
+}
+
+.tracking-header-content h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.tracking-order-id {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.tracking-view-all {
+  padding: 8px 16px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tracking-view-all:hover {
+  background: var(--primary-bg);
+  border-color: var(--primary);
+}
+
+/* Status Progress */
+.status-progress {
+  margin-bottom: 40px;
+}
+
+.status-progress-bar {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 20px;
+}
+
+.status-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  text-align: center;
+}
+
+.status-step-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-bottom: 12px;
+  transition: var(--transition);
+  z-index: 1;
+}
+
+.status-step.completed .status-step-icon {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.status-step.current .status-step-icon {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-bg);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px var(--primary-bg);
+  }
+  50% {
+    box-shadow: 0 0 0 8px var(--primary-bg);
+  }
+}
+
+.status-step-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.status-step-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.status-step.completed .status-step-label,
+.status-step.current .status-step-label {
+  color: var(--primary);
+}
+
+.status-step-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.status-connector {
+  position: absolute;
+  top: 24px;
+  left: calc(50% + 32px);
+  width: calc(100% - 64px);
+  height: 2px;
+  background: var(--border);
+}
+
+.status-connector.completed {
+  background: var(--primary);
+}
+
+/* Content Layout */
+.tracking-content {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+  align-items: start;
+}
+
+.tracking-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tracking-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 88px;
+}
+
+/* Cards */
+.tracking-card {
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.tracking-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0 0 16px;
+}
+
+/* Delivery Card */
+.delivery-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.delivery-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+}
+
+.delivery-label {
+  color: var(--text-muted);
+}
+
+.delivery-value {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+/* Items Card */
+.tracking-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tracking-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+}
+
+.tracking-item-image {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.tracking-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tracking-item-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.tracking-item-qty {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* Container Card */
+.container-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.container-card-header h3 {
+  margin: 0;
+  color: var(--warning);
+}
+
+.container-icon {
+  font-size: 1.5rem;
+}
+
+.container-info {
+  font-size: 0.9375rem;
+  color: var(--text);
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.container-info strong {
+  color: var(--primary);
+}
+
+/* Impact Card */
+.impact-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.impact-card-header h3 {
+  margin: 0;
+  color: var(--primary-dark);
+}
+
+.impact-icon {
+  font-size: 1.5rem;
+}
+
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.impact-stat {
+  text-align: center;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius);
+}
+
+.impact-value {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+.impact-label {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.impact-note {
+  font-size: 0.875rem;
+  color: var(--primary);
+  text-align: center;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Summary Card */
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+
+.summary-row.deposit {
+  color: var(--primary);
+  font-size: 0.875rem;
+}
+
+.summary-row.total {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-h);
+  border-top: 2px solid var(--border);
+  padding-top: 12px;
+  margin-top: 8px;
+}
+
+.summary-row.total span:last-child {
+  color: var(--primary);
+}
+
+/* Demo Card */
+.demo-card {
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+}
+
+.demo-toggle {
+  width: 100%;
+  padding: 12px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.demo-toggle:hover {
+  color: var(--primary);
+}
+
+.demo-controls {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.demo-label {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.demo-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.demo-btn {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.demo-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.demo-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.cycle-btn {
+  width: 100%;
+  padding: 8px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.cycle-btn:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: white;
+}
+
+/* Empty State */
+.tracking-empty {
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.tracking-empty-icon {
+  font-size: 4rem;
+  margin-bottom: 24px;
+}
+
+.tracking-empty h2 {
+  font-size: 1.5rem;
+  color: var(--text-h);
+  margin: 0 0 12px;
+}
+
+.tracking-empty p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin: 0 0 32px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tracking-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tracking-content {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-sidebar {
+    position: static;
+  }
+
+  .status-progress-bar {
+    overflow-x: auto;
+    padding-bottom: 16px;
+  }
+
+  .status-step {
+    min-width: 100px;
+  }
+
+  .status-connector {
+    display: none;
+  }
+
+  .impact-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
